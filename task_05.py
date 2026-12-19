@@ -11,7 +11,9 @@ products = {
     }
 }
 
-def create_product(sku, name, price, quantity):
+#Объявление функций
+#Создание
+def create_product(products, sku, name, price, quantity):
     if sku not in products:
         products[sku] = {
             "name": name,
@@ -22,33 +24,71 @@ def create_product(sku, name, price, quantity):
     else:
         print(f"Артикул {sku} занят")
 
-create_product("A103", "Мышь", 2000, 10)
-print()
-def get_product(sku):
+#Получение
+def get_product(products, sku):
     if sku in products:
-        print(f"Название: {products[sku]['name']}")
-        print(f"Цена: {products[sku]['price']}")
-        print(f"Количество: {products[sku]['quantity']}")
+        return products[sku]
     else:
-        print(f"Товар {sku} отсутствует")
-get_product("A103")
-print()
+        return None
 
-def update_product(sku, price):
+#Обновление
+def update_product(products, sku, price):
     if sku in products:
         products[sku]["price"] = price
         print(f"Стоимость товара {sku} изменена")
     else:
         print(f"Товар {sku} отсутствует")
-update_product("A101", 14500)
-def delete_product(sku):
+
+#Удаление
+def delete_product(products, sku):
     if sku in products:
         del products[sku]
         print(f"Товар {sku} удалён")
     else:
         print(f"Товар {sku} отсутствует")
-delete_product("A102")
-print()
-print(f"Текущий каталог:")
+
+#Вызов функций
+#Создание
+print("----------Create---------")
+create_product(products, "A103", "Мышь", 2000, 10)
+#Тест функции create_product
+print("=======TestCreate========")
+create_product(products, "A102", "Мышь", 2000, 10)
+
+#Получение
+print("-----------Get-----------")
+sku = "A103"
+product = get_product(products, sku)
+if product is not None:
+    print(f"Название: {product['name']} \nЦена: {product['price']} \nКоличество: {product['quantity']}")
+else:
+    print(f"Товар {sku} отсутствует")
+#Тест функции get_product
+print("=========TestGet=========")
+sku = "A104"
+product = get_product(products, sku)
+if product is not None:
+    print(f"Название: {product['name']} \nЦена: {product['price']} \nКоличество: {product['quantity']}")
+else:
+    print(f"Товар {sku} отсутствует")
+
+#Обновление
+print("-----------Upd-----------")
+update_product(products, "A101", 14500)
+
+
+#Тест функции update_product
+print("=========TestUpd=========")
+update_product(products, "A104", 14500)
+
+#Удаление
+print("-----------Del-----------")
+delete_product(products, "A102")
+
+#Тест функции delete_product
+print("=========TestDel=========")
+delete_product(products, "A104")
+
+print("\nТекущий каталог:")
 for sku, product in products.items():
     print(f"{sku} - {product['name']}, {product['price']} руб., {product['quantity']} шт.")
